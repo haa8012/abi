@@ -1,0 +1,4 @@
+description = "Browse the ABI prompt examples"
+prompt = """
+Read `docs/prompt-library.md`. Present a concise index and the best examples for the task described in {{args}}. Do not invoke MCP tools unless the user explicitly asks to run a selected example.
+"""

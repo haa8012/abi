@@ -1,0 +1,4 @@
+description = "Verify ABI MCP connectivity"
+prompt = """
+Connect to the MCP server named `abi`. Use only read-only tools. Call available status, sandbox, and job inventory tools with small limits. Report authentication and workspace status, visible tool count, missing or changed tools, and safe next actions. Do not expose authorization headers.
+"""

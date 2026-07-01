@@ -1,0 +1,4 @@
+description = "Explain a graph using get_graph_info"
+prompt = """
+Use `sandbox_info` and `get_graph_info` to inspect the graph specified in {{args}}. For a large graph, navigate with bounded filters instead of requesting the full payload. Explain components, flows, parameters, subgraphs, record formats, transforms, partitioning, rejects, and unresolved questions.
+"""

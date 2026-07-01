@@ -1,0 +1,47 @@
+# ABI MCP policy for Gemini CLI.
+# Install to ~/.gemini/policies/abi-mcp-policy.toml or an administrator policy directory.
+
+[[rule]]
+mcpName = "abi"
+argsPattern = '(?i)(?:"(?:environment|env|target_environment|targetEnvironment)"\s*:\s*"(?:prod|production)"|(?:/|\\)(?:prod|production)(?:/|\\))'
+decision = "deny"
+priority = 950
+deny_message = "Direct actions targeting production are prohibited. Prepare a reviewed release package instead."
+
+[[rule]]
+mcpName = "abi"
+toolName = "update_job_progress"
+decision = "deny"
+priority = 940
+deny_message = "update_job_progress is reserved for background-job producers and must not be called manually."
+
+[[rule]]
+mcpName = "abi"
+toolName = ["ab_run", "add_field", "adjust_performance", "benchmark_graph_optimizations", "cancel_job", "docgen", "edit_graph", "ensure_supporting_sandbox", "export_sandboxes", "generate_code_coverage_report", "generate_graph", "generate_test_data_for_graph", "multi_tool_call", "optimize_graph", "sandbox_import", "set_file_type", "write_text_file"]
+modes = ["plan"]
+decision = "deny"
+priority = 900
+deny_message = "This operation changes state or executes work and is blocked in Plan Mode."
+
+[[rule]]
+mcpName = "abi"
+toolName = ["analyze_tracking", "check_sandbox_manager_status", "component_search", "dml_lookup", "file_info", "get_graph_edit_instructions", "get_graph_info", "get_job_status", "list_files", "list_jobs", "list_sandboxes", "query_graph", "resolve_parameters", "sandbox_info", "validate_graph", "validate_graph_report"]
+decision = "allow"
+priority = 400
+
+[[rule]]
+mcpName = "abi"
+toolName = ["file_view_data", "get_job_result", "read_binary_file", "read_text_file"]
+decision = "ask_user"
+priority = 500
+
+[[rule]]
+mcpName = "abi"
+toolName = ["ab_run", "add_field", "adjust_performance", "benchmark_graph_optimizations", "cancel_job", "docgen", "edit_graph", "ensure_supporting_sandbox", "export_sandboxes", "generate_code_coverage_report", "generate_graph", "generate_test_data_for_graph", "multi_tool_call", "optimize_graph", "sandbox_import", "set_file_type", "write_text_file"]
+decision = "ask_user"
+priority = 600
+
+[[rule]]
+mcpName = "abi"
+decision = "ask_user"
+priority = 100

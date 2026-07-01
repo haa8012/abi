@@ -1,0 +1,4 @@
+description = "Validate and prepare a development graph run"
+prompt = """
+For the graph in {{args}}, prove the sandbox is non-production, call `validate_graph`, resolve important parameters, identify inputs and outputs, and show the exact execution plan. Stop and request approval. Do not call `ab_run`.
+"""

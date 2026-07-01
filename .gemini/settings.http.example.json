@@ -1,0 +1,72 @@
+{
+  "general": {
+    "previewFeatures": true,
+    "defaultApprovalMode": "default"
+  },
+  "security": {
+    "auth": {
+      "selectedType": "oauth-personal"
+    }
+  },
+  "mcp": {
+    "allowed": [
+      "abi"
+    ]
+  },
+  "mcpServers": {
+    "abi": {
+      "httpUrl": "$ABI_MCP_HTTP_URL",
+      "headers": {
+        "Authorization": "Bearer $ABI_MCP_TOKEN"
+      },
+      "env": {
+        "NO_PROXY": "$ABI_NO_PROXY"
+      },
+      "timeout": 600000,
+      "trust": false,
+      "includeTools": [
+        "ab_run",
+        "add_field",
+        "adjust_performance",
+        "analyze_tracking",
+        "benchmark_graph_optimizations",
+        "cancel_job",
+        "check_sandbox_manager_status",
+        "component_search",
+        "dml_lookup",
+        "docgen",
+        "edit_graph",
+        "ensure_supporting_sandbox",
+        "export_sandboxes",
+        "file_info",
+        "file_view_data",
+        "generate_code_coverage_report",
+        "generate_graph",
+        "generate_test_data_for_graph",
+        "get_graph_edit_instructions",
+        "get_graph_info",
+        "get_job_result",
+        "get_job_status",
+        "list_files",
+        "list_jobs",
+        "list_sandboxes",
+        "multi_tool_call",
+        "optimize_graph",
+        "query_graph",
+        "read_binary_file",
+        "read_text_file",
+        "resolve_parameters",
+        "sandbox_import",
+        "sandbox_info",
+        "set_file_type",
+        "update_job_progress",
+        "validate_graph",
+        "validate_graph_report",
+        "write_text_file"
+      ]
+    }
+  },
+  "policyPaths": [
+    "policies/abi-mcp-policy.toml"
+  ]
+}

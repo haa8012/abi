@@ -1,0 +1,4 @@
+description = "Inventory all ABI MCP tools"
+prompt = """
+Inspect the live `abi` MCP descriptions and compare them with `docs/tool-contract.md`. Classify each tool as read-only, sensitive read, validation, execution, local write, shared write, destructive, asynchronous, or internal. Do not execute state-changing tools.
+"""

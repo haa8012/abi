@@ -1,0 +1,4 @@
+description = "Validate a graph"
+prompt = """
+Use `validate_graph` on the graph in {{args}}. Return the human-readable summary, warnings/errors grouped by graph and component, and recommended next action. Do not run the graph.
+"""
